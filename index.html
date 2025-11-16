@@ -1,0 +1,598 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator RNG Fish It</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Open+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-water-base: #3498db;
+            --color-water-dark: #2980b9;
+            --color-wood-panel: #8B4513;
+            --color-wood-border: #5a2d0c;
+            --color-card-bg: rgba(12, 28, 44, 0.9);
+            --color-text: #FFFFFF;
+            --color-text-shadow: #000000;
+            --color-accent-gold: #FFD700;
+            --color-accent-green: #2ECC71;
+            --color-accent-red: #E74C3C;
+            --font-pixel: 'Press Start 2P', cursive;
+            --font-body: 'Open Sans', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: var(--color-water-base);
+            background-image: 
+                linear-gradient(45deg, var(--color-water-dark) 25%, transparent 25%, transparent 75%, var(--color-water-dark) 75%, var(--color-water-dark)),
+                linear-gradient(45deg, var(--color-water-dark) 25%, transparent 25%, transparent 75%, var(--color-water-dark) 75%, var(--color-water-dark));
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            animation: flow 4s linear infinite;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        @keyframes flow {
+            0% { background-position: 0 0, 20px 20px; }
+            100% { background-position: 40px 40px, 60px 60px; }
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-pixel);
+            color: var(--color-accent-gold);
+            text-shadow: 3px 3px 0px var(--color-text-shadow);
+            margin-bottom: 20px;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            background-color: var(--color-card-bg);
+            padding: 15px;
+            border: 4px solid var(--color-wood-border);
+            border-radius: 10px;
+            display: inline-block;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.5);
+        }
+        
+        .header-wrapper {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            position: relative;
+            font-size: 1.2rem;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 80%;
+            border-bottom: 4px dashed var(--color-wood-panel);
+        }
+
+        h3 {
+            font-size: 0.9rem;
+            color: var(--color-text);
+            text-align: left;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        nav {
+            background-color: var(--color-wood-panel);
+            background-image: linear-gradient(90deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.1) 50%, transparent 50%);
+            background-size: 10px 100%;
+            border: 4px solid var(--color-wood-border);
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        nav a {
+            font-family: var(--font-pixel);
+            font-size: 0.75rem;
+            text-decoration: none;
+            color: white;
+            background-color: #2c3e50;
+            padding: 12px 16px;
+            border-radius: 6px;
+            border: 2px solid #bdc3c7;
+            box-shadow: 0 4px 0 #1a252f;
+            transition: transform 0.1s, box-shadow 0.1s;
+            position: relative;
+            top: 0;
+        }
+
+        nav a:hover, nav a:focus {
+            background-color: #34495e;
+            color: var(--color-accent-gold);
+            top: -2px;
+            box-shadow: 0 6px 0 #1a252f;
+            outline: none;
+        }
+        
+        nav a:active {
+            top: 4px;
+            box-shadow: 0 0 0 #1a252f;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            background-color: var(--color-card-bg);
+            border: 6px solid var(--color-wood-panel);
+            outline: 2px solid var(--color-wood-border);
+            border-radius: 4px;
+            padding: 25px;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .kalkulator-form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            background-color: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-family: var(--font-pixel);
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+            color: var(--color-accent-gold);
+            text-transform: uppercase;
+        }
+
+        .input-group input {
+            font-family: var(--font-pixel);
+            font-size: 1rem;
+            padding: 15px;
+            border: 4px solid var(--color-wood-border);
+            border-radius: 0;
+            background-color: #ecf0f1;
+            color: #2c3e50;
+            box-shadow: inset 4px 4px 0 rgba(0,0,0,0.1);
+            width: 100%;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            background-color: #fff;
+            border-color: var(--color-accent-gold);
+        }
+
+        .btn {
+            font-family: var(--font-pixel);
+            font-size: 1.1rem;
+            color: #fff;
+            background-color: #e67e22;
+            border: none;
+            border-bottom: 6px solid #d35400;
+            padding: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+            grid-column: 1 / -1;
+            transition: all 0.1s;
+            margin-top: 10px;
+            max-width: 300px;
+            justify-self: center;
+        }
+
+        .btn:hover {
+            background-color: #f39c12;
+            margin-top: 8px;
+            border-bottom-width: 8px;
+        }
+        
+        .btn:active {
+            margin-top: 14px;
+            border-bottom-width: 2px;
+        }
+
+        #hasil-analisis {
+            margin-top: 25px;
+            padding: 20px;
+            border: 4px solid rgba(255,255,255,0.1);
+            background-color: rgba(0,0,0,0.4);
+            text-align: center;
+        }
+
+        #hasil-teks {
+            font-family: var(--font-pixel);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .status-aman { color: #2ecc71; border-color: #2ecc71 !important; text-shadow: 0 0 10px rgba(46, 204, 113, 0.5); }
+        .status-respawn { color: #e74c3c; border-color: #e74c3c !important; text-shadow: 0 0 10px rgba(231, 76, 60, 0.5); }
+        .status-hati { color: #f1c40f; border-color: #f1c40f !important; text-shadow: 0 0 10px rgba(241, 196, 15, 0.5); }
+
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+            border: 3px solid var(--color-wood-panel);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 2px solid #444;
+        }
+        
+        th {
+            font-family: var(--font-pixel);
+            font-size: 0.7rem;
+            background-color: var(--color-wood-panel);
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            background-color: rgba(0,0,0,0.3);
+            color: #ecf0f1;
+            font-size: 0.9rem;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        td strong {
+            color: var(--color-accent-gold);
+            font-weight: 800;
+        }
+
+        ul.tips-list {
+            list-style-type: none;
+        }
+
+        ul.tips-list li {
+            background-color: rgba(255,255,255,0.05);
+            margin-bottom: 10px;
+            padding: 15px;
+            border-left: 5px solid var(--color-accent-gold);
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        ul.tips-list li::before {
+            content: '*';
+            font-family: var(--font-pixel);
+            color: var(--color-accent-gold);
+            font-size: 1.2rem;
+            position: absolute;
+            left: 10px;
+            top: 13px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: rgba(0,0,0,0.4);
+            border-top: 4px solid var(--color-wood-border);
+            border-radius: 0 0 10px 10px;
+        }
+
+        footer p {
+            font-family: var(--font-pixel);
+            font-size: 0.8rem;
+            color: #ccc;
+            text-shadow: 1px 1px 0 #000;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap; /* Agar responsif di layar kecil */
+            justify-content: center;
+            gap: 20px;
+        }
+
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--color-accent-gold);
+        }
+
+
+        @media (min-width: 600px) {
+            .kalkulator-form {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+            h1 { font-size: 2.5rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-wrapper">
+            <h1>~< FISH IT >~</h1>
+            <p style="font-family: var(--font-pixel); font-size: 0.7rem; margin-top: 10px; color: #fff; text-shadow: 1px 1px 0 #000;">Semoga Beruntung!</p>
+        </div>
+
+        <nav>
+            <a href="#calc">CALCULATOR</a>
+            <a href="#rods">RODS</a>
+            <a href="#enchants">ENCHANTS</a>
+            <a href="#tips">TIPS</a>
+            <a href="#codes">CODES</a>
+        </nav>
+
+        <section id="calc" class="card">
+            <h2>KALKULATOR RNG</h2>
+            <div class="kalkulator-form">
+                <div class="input-group">
+                    <label for="jumlah-ikan">TOTAL IKAN</label>
+                    <input type="number" id="jumlah-ikan" placeholder="0">
+                </div>
+                <div class="input-group">
+                    <label for="jumlah-legend">TOTAL LEGEND</label>
+                    <input type="number" id="jumlah-legend" placeholder="0">
+                </div>
+                <div class="input-group">
+                    <label for="jumlah-mitos">TOTAL MYTHIC</label>
+                    <input type="number" id="jumlah-mitos" placeholder="0">
+                </div>
+                <button id="hitung-btn" class="btn">ANALISA RNG SEKARANG!</button>
+            </div>
+            
+            <div id="hasil-analisis">
+                <p id="hasil-teks">MASUKKAN DATA DI ATAS UNTUK MELIHAT STATUS RNG...</p>
+            </div>
+        </section>
+
+        <section id="patterns" class="card">
+            <h2>POLA RNG</h2>
+            <div style="display: grid; gap: 15px;">
+                <div style="background: rgba(0,0,0,0.3); padding: 15px; border-left: 5px solid #2ecc71;">
+                    <h3>FASE 1 (0-500 Ikan)</h3>
+                    <p style="margin-top: 5px;">Target: 1-2 Legend. Jika kena 3 Legend = <strong style="color: #e74c3c;">OVERHEAT (RESPAWN)</strong>.</p>
+                </div>
+                <div style="background: rgba(0,0,0,0.3); padding: 15px; border-left: 5px solid #f1c40f;">
+                    <h3>FASE 2 (500-1500 Ikan)</h3>
+                    <p style="margin-top: 5px;">Target: 1 Mythic. Jika 0 Mythic = <strong style="color: #e74c3c;">MACET (RESPAWN)</strong>.</p>
+                </div>
+                <div style="background: rgba(0,0,0,0.3); padding: 15px; border-left: 5px solid #e74c3c;">
+                    <h3>FASE 3 (1500-4500 Ikan)</h3>
+                    <p style="margin-top: 5px;">Target: Secret. Jika 2500+ ikan tapi 0 Mythic = <strong style="color: #e74c3c;">BEKU (RESPAWN)</strong>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="rods" class="card">
+            <h2>BEST RODS</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>TIER</th>
+                        <th>ROD NAME</th>
+                        <th>STATS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="color:#e74c3c">SECRET</td>
+                        <td><strong>Element Rod</strong></td>
+                        <td>1111% Luck</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#3498db">MYTHIC</td>
+                        <td><strong>Bamboo Rod</strong></td>
+                        <td>760% Luck</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#3498db">MYTHIC</td>
+                        <td><strong>Ghostfinn</strong></td>
+                        <td>610% Luck</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#3498db">MYTHIC</td>
+                        <td><strong>Ares Rod</strong></td>
+                        <td>455% Luck</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section id="enchants" class="card">
+            <h2>BEST ENCHANTS</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>TIER</th>
+                        <th>ENCHANT NAME</th>
+                        <th>EFFECT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="color:#e74c3c">S</td>
+                        <td><strong>Perfection</strong></td>
+                        <td>Auto Perfect Cast</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#e74c3c">S</td>
+                        <td><strong>Reeler</strong></td>
+                        <td>+7 reel speed</td>
+                    </tr>
+                     <tr>
+                        <td style="color:#e74c3c">S</td>
+                        <td><strong>Empowered</strong></td>
+                        <td>+20% luck, +10% drag speed</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#f1c40f">A</td>
+                        <td><strong>Big Hunter</strong></td>
+                        <td>+10% larger fish</td>
+                    </tr>
+                     <tr>
+                        <td style="color:#f1c40f">A</td>
+                        <td><strong>Cursed</strong></td>
+                        <td>+75% mutation chance, -75% luck</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#f1c40f">A</td>
+                        <td><strong>Mutation Hunter</strong></td>
+                        <td>+Mutation Rate</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#2ecc71">B</td>
+                        <td><strong>Prismatic</strong></td>
+                        <td>Rainbow throws reduced</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#2ecc71">B</td>
+                        <td><strong>Leprechaun</strong></td>
+                        <td>+Luck</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+        <section id="tips" class="card">
+            <h2>PRO TIPS</h2>
+            <ul class="tips-list">
+                <li>Gunakan <strong>SERVER PRIVAT</strong> untuk menyimpan RNG pool.</li>
+                <li><strong>JANGAN JUAL IKAN</strong> saat respawn, biarkan saja.</li>
+                <li>Rod <strong>Ares</strong> adalah best value untuk farming money.</li>
+                <li>Enchant <strong>Stormhunter</strong> saat hujan = AUTO WIN.</li>
+            </ul>
+        </section>
+
+
+        <footer>
+            <p>
+                <a>Find Some Bugs?</a>
+                <a href="https://instagram.com/adxtev" target="_blank">INSTAGRAM: adxtev</a>
+                <a href="https://tiktok.com/@akustev" target="_blank">TIKTOK: akustev</a>
+                <a>Contact Me!</a>
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        function getRNGStatus(ikan, legend, mitos) {
+            if (ikan <= 500) {
+                if (legend >= 3) {
+                    return { message: '[!] FASE 1 BAHAYA! (3+ Legend). RNG Overheat. RESPAWN SEKARANG!', statusClass: 'status-respawn' };
+                }
+                if (legend === 2) {
+                    return { message: '[?] FASE 1 HATI-HATI. (2 Legend). Pool panas, pantau terus.', statusClass: 'status-hati' };
+                }
+                return { message: '[OK] FASE 1 AMAN. Lanjut cari Legend/Mythic pertama.', statusClass: 'status-aman' };
+            }
+
+            if (ikan <= 1500) {
+                if (mitos >= 1) {
+                    return { message: '[OK] FASE 2 BAGUS! (Sudah ada Mythic). Lanjut ke 1500+.', statusClass: 'status-aman' };
+                }
+                if (mitos === 0 && legend >= 4) {
+                    return { message: '[!] FASE 2 MACET! (Spam Legend, 0 Mythic). RESPAWN!', statusClass: 'status-respawn' };
+                }
+                if (mitos === 0 && ikan > 1200) {
+                    return { message: '[?] FASE 2 WASPADA. (1200+ Ikan, 0 Mythic). Segera dapatkan Mythic!', statusClass: 'status-hati' };
+                }
+                return { message: '[OK] FASE 2 NORMAL. Fokus cari Mythic pertama.', statusClass: 'status-aman' };
+            }
+
+            if (ikan <= 4500) {
+                if (mitos === 0 && ikan >= 2500) {
+                    return { message: '[!] FASE 3 BEKU! (2500+ Ikan, 0 Mythic). RESPAWN SEBELUM 4000!', statusClass: 'status-respawn' };
+                }
+                if (mitos >= 2) {
+                    return { message: '[OK] FASE 3 ON FIRE! (2+ Mythic). Peluang Secret terbuka lebar!', statusClass: 'status-aman' };
+                }
+                if (mitos === 1 && ikan >= 3500) {
+                    return { message: '[?] FASE 3 HATI-HATI. (3500+ Ikan, baru 1 Mythic). Agak macet, cari Mythic ke-2.', statusClass: 'status-hati' };
+                }
+                if (mitos === 1) {
+                    return { message: '[OK] FASE 3 BAGUS! (1 Mythic). Fokus cari Mythic ke-2.', statusClass: 'status-aman' };
+                }
+                return { message: '[?] FASE 3. Fokus cari Mythic pertama.', statusClass: 'status-hati' };
+            }
+            
+            if (ikan > 4500) {
+                if (mitos === 0) {
+                    return { message: '[!] FASE 4 BEKU TOTAL! (4500+ Ikan, 0 Mythic). HARUS RESPAWN!', statusClass: 'status-respawn' };
+                }
+                if (mitos === 1) {
+                    return { message: '[?] FASE 4 LONG HAUL. (Baru 1 Mythic). Pool sangat lambat, pertimbangkan respawn.', statusClass: 'status-hati' };
+                }
+                return { message: '[OK] FASE 4 LONG HAUL. (2+ Mythic). Sabar adalah kunci.', statusClass: 'status-aman' };
+            }
+
+     
+            return { message: 'STATUS TIDAK DIKETAHUI. Cek input.', statusClass: 'status-hati' };
+        }
+
+      
+        document.getElementById('hitung-btn').addEventListener('click', function() {
+            let ikan = parseInt(document.getElementById('jumlah-ikan').value) || 0;
+            let legend = parseInt(document.getElementById('jumlah-legend').value) || 0;
+            let mitos = parseInt(document.getElementById('jumlah-mitos').value) || 0;
+
+            let hasilDiv = document.getElementById('hasil-analisis');
+            let hasilTeks = document.getElementById('hasil-teks');
+
+            if (ikan === 0 && legend === 0 && mitos === 0) {
+                hasilDiv.className = ''; 
+                hasilTeks.innerText = 'MASUKKAN DATA DI ATAS UNTUK MELIHAT STATUS RNG...';
+                return;
+            }
+            
+           
+            let status = getRNGStatus(ikan, legend, mitos);
+
+            hasilDiv.className = ''; 
+            hasilDiv.classList.add(status.statusClass);
+            hasilTeks.innerText = status.message;
+        });
+    </script>
+
+</body>
+</html>
